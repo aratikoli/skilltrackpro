@@ -1,0 +1,11 @@
+<app-skill-form></app-skill-form> <!-- place form on top if you made it -->
+<mat-card *ngFor="let s of skills()">
+  <mat-card-title>{{s.name}}</mat-card-title>
+  <mat-card-content>
+    <div>Category: {{s.category}}</div>
+    <div>Hours: {{s.hours}}</div>
+  </mat-card-content>
+  <mat-card-actions>
+    <button mat-stroked-button color="warn" (click)="delete(s.id)">Delete</button>
+  </mat-card-actions>
+</mat-card>
