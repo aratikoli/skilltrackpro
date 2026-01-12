@@ -11,6 +11,8 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { NgxChartsModule, Color, ScaleType } from '@swimlane/ngx-charts';
 import { Skill } from '../../models/skill.model';
 import { SkillService } from '../../core/services/skill.service';
+import { Timestamp } from 'firebase/firestore';
+
 @Component({
   selector: 'app-dashboard',
   standalone: true,
@@ -33,6 +35,11 @@ export class DashboardComponent implements OnInit {
   skill: Skill = { name: '', category: '', hours: 0, date: '', status: 'Pending' };
   skills: Skill[] = [];
   chartData: { name: string; value: number }[] = [];
+  showSection: 'add' | 'list' | 'chart' = 'add';
+
+
+  // 👇 New: control which section is displayed
+  currentView: 'add' | 'list' | 'chart' = 'add';
 
   colorScheme: Color = {
     name: 'customScheme',
@@ -46,30 +53,51 @@ export class DashboardComponent implements OnInit {
   ngOnInit() {
     this.skillService.getSkills().subscribe(data => {
       this.skills = data;
-      this.chartData = data.map(s => ({ name: s.category, value: s.hours }));
+      this.updateChartData();
     });
   }
 
- addSkill() {
-  // Ensure a date value exists, if not, default to today
-  const skillToAdd = {
-    ...this.skill,
-    date: this.skill.date || new Date().toISOString().split('T')[0], // ✅ guarantee string
-    status: this.skill.status || 'Pending'
-  };
+  addSkill() {
+    const skillToAdd = {
+      ...this.skill,
+      date: this.skill.date || new Date().toISOString().split('T')[0],
+      status: this.skill.status || 'Pending'
+    };
 
-  if (skillToAdd.name && skillToAdd.category && skillToAdd.hours && skillToAdd.date) {
-    this.skillService.addSkill(skillToAdd).then(() => {
-      // Reset form
-      this.skill = { name: '', category: '', hours: 0, date: '', status: 'Pending' };
-    });
+    if (skillToAdd.name && skillToAdd.category && skillToAdd.hours && skillToAdd.date) {
+      this.skillService.addSkill(skillToAdd).then(() => {
+        this.skill = { name: '', category: '', hours: 0, date: '', status: 'Pending' };
+      });
+    }
   }
-}
-
 
   deleteSkill(id?: string) {
     if (id) {
       this.skillService.deleteSkill(id);
     }
   }
+
+  // 👇 Helper to update chart after any CRUD operation
+  private updateChartData() {
+    this.chartData = this.skills.reduce((acc: { name: string; value: number }[], skill) => {
+      const existing = acc.find(item => item.name === skill.category);
+      if (existing) {
+        existing.value += skill.hours;
+      } else {
+        acc.push({ name: skill.category, value: skill.hours });
+      }
+      return acc;
+    }, []);
+  }
+
+  // 👇 Method to switch view
+  setView(view: 'add' | 'list' | 'chart') {
+    this.currentView = view;
+  }
+  getFormattedDate(timestamp: Timestamp | any): string {
+  if (!timestamp) return '';
+  const date = timestamp.toDate();  // Convert Firestore Timestamp -> JS Date
+  return date.toLocaleDateString('en-GB'); // format: DD/MM/YYYY
+}
+
 }

@@ -1,62 +1,107 @@
-<div class="dashboard-container">
-  <mat-card class="skills-card">
-    <h2>Your Skills</h2>
+<!-- App Header -->
+<div class="app-header">
+  <div class="logo-box">
+    <img src="assets/skilltrack-logo.png" class="app-logo">
+  </div>
+  <h1 class="app-title">SkillTrack Pro</h1>
+</div>
 
-    <mat-form-field appearance="outline">
-      <mat-label>Skill Name</mat-label>
-      <input matInput [(ngModel)]="skill.name">
-    </mat-form-field>
+<!-- Navigation Buttons -->
+<div class="nav-buttons">
+  <button mat-raised-button color="primary" (click)="setView('add')">Add Skill</button>
+  <button mat-raised-button color="accent" (click)="setView('list')">Show Skills</button>
+  <button mat-raised-button color="warn" (click)="setView('chart')">Show Visualization</button>
+</div>
 
-    <mat-form-field appearance="outline">
-      <mat-label>Category</mat-label>
-      <input matInput [(ngModel)]="skill.category">
-    </mat-form-field>
+<!-- Add Skill Section -->
+<div *ngIf="currentView === 'add'" class="section">
+  <mat-card>
+    <mat-card-title>Add New Skill</mat-card-title>
+    <mat-card-content>
+      <form>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Skill Name</mat-label>
+          <input matInput [(ngModel)]="skill.name" name="name">
+        </mat-form-field>
 
-    <mat-form-field appearance="outline">
-      <mat-label>Hours</mat-label>
-      <input type="number" matInput [(ngModel)]="skill.hours">
-    </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Category</mat-label>
+          <input matInput [(ngModel)]="skill.category" name="category">
+        </mat-form-field>
 
-    <mat-form-field appearance="outline">
-      <mat-label>Date</mat-label>
-      <input matInput [matDatepicker]="picker" [(ngModel)]="skill.date">
-      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-      <mat-datepicker #picker></mat-datepicker>
-    </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Hours</mat-label>
+          <input matInput type="number" [(ngModel)]="skill.hours" name="hours">
+        </mat-form-field>
 
-    <mat-form-field appearance="outline">
-      <mat-label>Status</mat-label>
-      <mat-select [(ngModel)]="skill.status">
-        <mat-option value="Pending">Pending</mat-option>
-        <mat-option value="Completed">Completed</mat-option>
-      </mat-select>
-    </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Date</mat-label>
+          <input matInput [matDatepicker]="picker" [(ngModel)]="skill.date" name="date">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
 
-    <button mat-raised-button color="primary" (click)="addSkill()">Add</button>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Status</mat-label>
+          <mat-select [(ngModel)]="skill.status" name="status">
+            <mat-option value="Pending">Pending</mat-option>
+            <mat-option value="Completed">Completed</mat-option>
+          </mat-select>
+        </mat-form-field>
 
-    <div class="skills-container">
-  <mat-card *ngFor="let s of skills">
-    <mat-card-title>{{ s.name }}</mat-card-title>
-    <mat-card-subtitle>{{ s.category }} - {{ s.hours }} hrs</mat-card-subtitle>
-    <p>Date: {{ s.date }}</p>
-    <p>Status: {{ s.status }}</p>
-
-    <button mat-raised-button color="warn" (click)="deleteSkill(s.id)">
-      Delete
-    </button>
+        <button mat-raised-button color="primary" (click)="addSkill()">Add Skill</button>
+      </form>
+    </mat-card-content>
   </mat-card>
 </div>
 
+<!-- Skills List Section -->
+<div *ngIf="currentView === 'list'" class="section">
+  <mat-card>
+    <mat-card-title>Skills List</mat-card-title>
+    <mat-card-content>
+      <table class="skills-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Hours</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of skills">
+            <td>{{ s.name }}</td>
+            <td>{{ s.category }}</td>
+            <td>{{ s.hours }}</td>
+            <td>{{ getFormattedDate(s.date) }}</td>
+            <td>{{ s.status }}</td>
+            <td>
+              <button mat-icon-button color="warn" (click)="deleteSkill(s.id)">
+                🗑
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </mat-card-content>
   </mat-card>
+</div>
 
-  <mat-card class="chart-card">
-    <h2>Progress Overview</h2>
-    <ngx-charts-pie-chart
-      [view]="[300, 300]"
-      [results]="chartData"
-      [scheme]="colorScheme"
-      [legend]="true"
-      [labels]="true">
-    </ngx-charts-pie-chart>
+<!-- Visualization Section -->
+<div *ngIf="currentView === 'chart'" class="section">
+  <mat-card>
+    <mat-card-title>Skill Hours by Category</mat-card-title>
+    <mat-card-content>
+      <ngx-charts-pie-chart
+        [results]="chartData"
+        [scheme]="colorScheme"
+        [legend]="true"
+        [doughnut]="false"
+        [labels]="true">
+      </ngx-charts-pie-chart>
+    </mat-card-content>
   </mat-card>
 </div>

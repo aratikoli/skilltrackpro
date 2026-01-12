@@ -1,0 +1,14 @@
+.container { height: 100vh; }
+.sidenav { width: 280px; border-right: none; }
+.brand { display:flex; align-items:center; gap:12px; padding:16px 16px 8px; }
+.brand .logo { font-size: 28px; }
+.brand .title h3{ margin:0; font-weight:600; }
+.brand .title small{ opacity:.8; }
+.content { display:flex; flex-direction:column; height:100%; }
+.toolbar { position: sticky; top:0; z-index: 5; }
+.toolbar .menu { margin-right:8px; }
+.toolbar-title { font-weight:600; }
+.spacer { flex: 1 1 auto; }
+.main { padding: 20px; background: #fafafa; min-height: calc(100vh - 64px); }
+a.mat-list-item .mat-icon { margin-right: 16px; }
+a.active { background: rgba(0,0,0,.06); border-radius: 8px; }

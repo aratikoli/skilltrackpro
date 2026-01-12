@@ -1,24 +1,118 @@
-.dashboard-container {
+/* Header Section */
+.app-header {
   display: flex;
-  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 18px;
+  background: linear-gradient(90deg, #1976d2, #42a5f5);
+}
+
+.logo-box {
+  background: white;
+  padding: 1px;              /* reduced */
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-logo {
+  width: 100px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.app-title {
+  color: white;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+
+
+/* Navigation Buttons */
+.nav-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px 0;
+
+  button {
+    border-radius: 25px;
+    padding: 8px 18px;
+    font-weight: 500;
+    text-transform: uppercase;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease-in-out;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
+
+/* Section Container */
+.section {
+  display: flex;
+  justify-content: center;
   padding: 20px;
-  flex-wrap: wrap;
+
+  mat-card {
+    width: 85%;
+    max-width: 900px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+    mat-card-title {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      text-align: center;
+      color: #1976d2;
+    }
+  }
 }
 
-.skills-card, .chart-card {
-  flex: 1;
-  min-width: 320px;
+/* Full-width form fields */
+.full-width {
+  width: 100%;
+  margin-bottom: 16px;
 }
 
-mat-form-field {
+/* Skills Table */
+.skills-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    text-align: left;
+    padding: 10px;
+    background-color: #f5f5f5;
+    font-weight: 600;
+  }
+
+  td {
+    padding: 10px;
+    border-top: 1px solid #ddd;
+  }
+
+  tr:hover {
+    background-color: #f9f9f9;
+  }
+
+  button {
+    font-size: 18px;
+  }
+}
+ .logo {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+  }
+
+/* Chart container */
+ngx-charts-pie-chart {
   display: block;
-  margin-bottom: 12px;
-}
-
-.skill-item {
-  background: #f8f9fa;
-  border-radius: 8px;
-  padding: 8px;
-  margin-top: 8px;
-  border: 1px solid #ddd;
+  height: 400px;
 }
